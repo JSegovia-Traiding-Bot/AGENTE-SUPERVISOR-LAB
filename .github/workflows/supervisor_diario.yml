@@ -1,0 +1,38 @@
+name: Agente Supervisor Laboratorio
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auditar_laboratorio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: pip install requests
+
+      - name: Ejecutar auditoria de 6 motores
+        env:
+          GH_PAT_READ: ${{ secrets.GH_PAT_READ }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python supervisor_lab.py
+
+      - name: Guardar respaldo JSON
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add reporte_supervisor.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualizacion reporte supervisor" && git push)
