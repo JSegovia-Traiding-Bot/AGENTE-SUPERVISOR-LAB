@@ -21,7 +21,7 @@ UMBRAL_TRADES = 15
 
 
 def leer_estado_repo(repo_name, token):
-    url = PROTO + "/".join(["github.com", "repos", OWNER, repo_name, "contents", "estado_bot.json"])
+    url = PROTO + "/".join(["api.github.com", "repos", OWNER, repo_name, "contents", "estado_bot.json"])
     headers = {
         "Authorization": "Bearer " + token,
         "Accept": "application/vnd.github+json",
