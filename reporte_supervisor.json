@@ -1,26 +1,26 @@
 {
-  "fecha_vet": "2026-12-19 21:43",
-  "dia_forward": 5,
+  "fecha_vet": "2026-12-20 22:12",
+  "dia_forward": 6,
   "motores": {
     "B08-PULLBACK-15M": {
-      "balance": 60.0,
-      "pnl_neto": 0.0,
-      "ret_pct": 0.0,
-      "n_trades": 0,
+      "balance": 59.74,
+      "pnl_neto": -0.26,
+      "ret_pct": -0.43,
+      "n_trades": 1,
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797726600000
+      "max_ms": 1797816600000
     },
     "B08-WEEKEND-15M": {
-      "balance": 60.0,
-      "pnl_neto": 0.0,
-      "ret_pct": 0.0,
-      "n_trades": 0,
+      "balance": 59.68,
+      "pnl_neto": -0.32,
+      "ret_pct": -0.53,
+      "n_trades": 1,
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797729300000
+      "max_ms": 1797815700000
     },
     "B07-CAJA-15M": {
       "balance": 60.0,
@@ -30,7 +30,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797726600000
+      "max_ms": 1797816600000
     },
     "B01-ABSORSION-15M": {
       "balance": 60.0,
@@ -40,7 +40,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797729300000
+      "max_ms": 1797815700000
     },
     "B09-LONG-4H": {
       "balance": 60.0,
@@ -50,7 +50,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797710400000
+      "max_ms": 1797796800000
     },
     "B09-DONCHIAN-4HV2": {
       "balance": 60.0,
@@ -60,7 +60,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797710400000
+      "max_ms": 1797796800000
     }
   }
 }
