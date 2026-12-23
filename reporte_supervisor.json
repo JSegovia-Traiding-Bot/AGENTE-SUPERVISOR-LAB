@@ -1,49 +1,16 @@
 {
-  "fecha_vet": "2026-12-22 14:19",
-  "dia_forward": 7,
+  "fecha_vet": "2026-12-22 21:56",
+  "dia_forward": 8,
   "motores": {
     "B08-PULLBACK-15M": {
-      "balance": 60.11,
-      "pnl_neto": 0.11,
-      "ret_pct": 0.18,
-      "n_trades": 3,
-      "win_rate": 33.3,
-      "pf": 1.2,
-      "posiciones": {
-        "UNIUSDT": {
-          "dir": "SHORT",
-          "ep": 4.237,
-          "sl": 4.2967,
-          "tp": 4.0697,
-          "qty": 3.9,
-          "tin": "2026-12-22 08:15"
-        },
-        "DOTUSDT": {
-          "dir": "SHORT",
-          "ep": 0.52,
-          "sl": 0.5287,
-          "tp": 0.4957,
-          "qty": 27.8,
-          "tin": "2026-12-22 12:00"
-        },
-        "AVAXUSDT": {
-          "dir": "SHORT",
-          "ep": 5.58,
-          "sl": 5.647,
-          "tp": 5.3923,
-          "qty": 3.5,
-          "tin": "2026-12-22 12:00"
-        },
-        "SOLUSDT": {
-          "dir": "SHORT",
-          "ep": 56.99,
-          "sl": 57.8311,
-          "tp": 54.6349,
-          "qty": 0.28,
-          "tin": "2026-12-22 13:45"
-        }
-      },
-      "max_ms": 1797961500000
+      "balance": 59.1,
+      "pnl_neto": -0.9,
+      "ret_pct": -1.5,
+      "n_trades": 7,
+      "win_rate": 14.3,
+      "pf": 0.42,
+      "posiciones": {},
+      "max_ms": 1797983100000
     },
     "B08-WEEKEND-15M": {
       "balance": 59.68,
@@ -53,7 +20,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797961500000
+      "max_ms": 1797986700000
     },
     "B07-CAJA-15M": {
       "balance": 60.0,
@@ -63,7 +30,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797961500000
+      "max_ms": 1797985800000
     },
     "B01-ABSORSION-15M": {
       "balance": 60.0,
@@ -73,7 +40,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797961500000
+      "max_ms": 1797988500000
     },
     "B09-LONG-4H": {
       "balance": 60.0,
@@ -83,7 +50,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797940800000
+      "max_ms": 1797969600000
     },
     "B09-DONCHIAN-4HV2": {
       "balance": 60.0,
@@ -93,7 +60,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1797940800000
+      "max_ms": 1797969600000
     }
   }
 }
