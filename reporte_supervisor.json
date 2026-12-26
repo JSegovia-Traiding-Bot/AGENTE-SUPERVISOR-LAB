@@ -1,6 +1,6 @@
 {
-  "fecha_vet": "2026-12-24 21:56",
-  "dia_forward": 10,
+  "fecha_vet": "2026-12-25 21:52",
+  "dia_forward": 11,
   "motores": {
     "B08-PULLBACK-15M": {
       "balance": 59.1,
@@ -10,7 +10,7 @@
       "win_rate": 14.3,
       "pf": 0.42,
       "posiciones": {},
-      "max_ms": 1798159500000
+      "max_ms": 1798242300000
     },
     "B08-WEEKEND-15M": {
       "balance": 59.68,
@@ -20,7 +20,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798159500000
+      "max_ms": 1798245900000
     },
     "B07-CAJA-15M": {
       "balance": 59.58,
@@ -30,7 +30,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798160400000
+      "max_ms": 1798245000000
     },
     "B01-ABSORSION-15M": {
       "balance": 60.38,
@@ -40,7 +40,7 @@
       "win_rate": 50.0,
       "pf": 2.46,
       "posiciones": {},
-      "max_ms": 1798162200000
+      "max_ms": 1798247700000
     },
     "B09-LONG-4H": {
       "balance": 60.0,
@@ -50,7 +50,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798142400000
+      "max_ms": 1798228800000
     },
     "B09-DONCHIAN-4HV2": {
       "balance": 60.0,
@@ -60,7 +60,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798142400000
+      "max_ms": 1798228800000
     }
   }
 }
