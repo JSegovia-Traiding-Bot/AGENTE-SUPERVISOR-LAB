@@ -9,9 +9,10 @@ REPOS = [
     {"repo": "B08-PULLBACK-15M",  "nombre": "BOT 08 V1 (15m)",    "cap_ini": 60.00},
     {"repo": "B08-WEEKEND-15M",   "nombre": "BOT 08 WKND (15m)",  "cap_ini": 60.00},
     {"repo": "B07-CAJA-15M",      "nombre": "BOT 07 CAJA (15m)",  "cap_ini": 60.00},
-    {"repo": "B01-ABSORSION-15M", "nombre": "BOT 01 SMC (15m)",   "cap_ini": 60.00},
+    {"repo": "B01-ABSORSION-15M", "nombre": "BOT 01 SMC (15m)",   "cap_ini": 59.74},
     {"repo": "B09-LONG-4H",       "nombre": "BOT 09 LONG (4H)",   "cap_ini": 60.00},
     {"repo": "B09-DONCHIAN-4HV2", "nombre": "BOT 09 V2 L+S (4H)", "cap_ini": 60.00},
+    {"repo": "B10-SWEEP-4H",      "nombre": "BOT 10 SWEEP (4H)",  "cap_ini": 60.00},
 ]
 
 PROTO = "https" + ":" + "//"
@@ -21,7 +22,7 @@ UMBRAL_TRADES = 15
 
 
 def leer_estado_repo(repo_name, token):
-    url = PROTO + "/".join(["api.github.com", "repos", OWNER, repo_name, "contents", "estado_bot.json"])
+    url = PROTO + "/".join(["github.com", "repos", OWNER, repo_name, "contents", "estado_bot.json"])
     headers = {
         "Authorization": "Bearer " + token,
         "Accept": "application/vnd.github+json",
