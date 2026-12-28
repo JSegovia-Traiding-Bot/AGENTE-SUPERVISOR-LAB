@@ -1,5 +1,5 @@
 {
-  "fecha_vet": "2026-12-28 00:04",
+  "fecha_vet": "2026-12-28 00:30",
   "dia_forward": 13,
   "motores": {
     "B08-PULLBACK-15M": {
@@ -61,6 +61,16 @@
       "pf": 0.0,
       "posiciones": {},
       "max_ms": 1798387200000
+    },
+    "B10-SWEEP-4H": {
+      "balance": 60.0,
+      "pnl_neto": 0.0,
+      "ret_pct": 0.0,
+      "n_trades": 0,
+      "win_rate": 0.0,
+      "pf": 0.0,
+      "posiciones": {},
+      "max_ms": 1798416000000
     }
   }
 }
