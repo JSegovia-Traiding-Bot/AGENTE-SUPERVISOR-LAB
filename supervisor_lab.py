@@ -1,5 +1,6 @@
 import os
 import json
+import time
 import base64
 from datetime import datetime, timezone, timedelta
 import requests
@@ -104,11 +105,16 @@ def enviar_telegram(msg):
         print("Faltan credenciales de Telegram.")
         return
     url = PROTO + "/".join(["api.telegram.org", "bot" + tk, "sendMessage"])
-    try:
-        r = requests.post(url, json={"chat_id": cid, "text": msg, "parse_mode": "Markdown"}, timeout=20)
-        print("Telegram HTTP:", r.status_code)
-    except Exception as e:
-        print("Error enviando Telegram:", e)
+    for intento in range(3):
+        try:
+            r = requests.post(url, json={"chat_id": cid, "text": msg, "parse_mode": "HTML"}, timeout=20)
+            print("Telegram HTTP:", r.status_code)
+            if r.status_code != 200:
+                print("Detalle Telegram:", r.text)
+            break
+        except Exception as e:
+            print(f"Error enviando Telegram (intento {intento + 1}):", e)
+            time.sleep(2)
 
 
 def ejecutar_auditoria():
@@ -144,8 +150,8 @@ def ejecutar_auditoria():
         st, estado_http = leer_estado_repo(repo, gh_token)
         if st is None:
             bal_total_act += cap_ini
-            lineas_bots.append(f"- *{nombre}*: ERROR LECTURA (`{estado_http}`)")
-            alertas.append(f"Fallo lectura API en `{repo}` ({estado_http})")
+            lineas_bots.append(f"- <b>{nombre}</b>: ERROR LECTURA (<code>{estado_http}</code>)")
+            alertas.append(f"Fallo lectura API en <code>{repo}</code> ({estado_http})")
             continue
 
         m = calcular_metricas_bot(st, cap_ini)
@@ -158,7 +164,7 @@ def ejecutar_auditoria():
             horas_sin_vela = (ahora_utc - dt_vela).total_seconds() / 3600.0
             if horas_sin_vela > 26.0:
                 estado_vela = f"ATRASO {int(horas_sin_vela)}h"
-                alertas.append(f"`{nombre}` sin vela nueva hace {int(horas_sin_vela)}h")
+                alertas.append(f"<code>{nombre}</code> sin vela nueva hace {int(horas_sin_vela)}h")
         else:
             estado_vela = "SIN_VELAS"
 
@@ -166,10 +172,10 @@ def ejecutar_auditoria():
         if m["n_trades"] >= UMBRAL_TRADES:
             if not en_hito_2 and m["pf"] < 0.85:
                 marca_pf = " [ALERTA H1]"
-                alertas.append(f"`{nombre}` PF={m['pf']:.2f} < 0.85 con {m['n_trades']} trades")
+                alertas.append(f"<code>{nombre}</code> PF={m['pf']:.2f} &lt; 0.85 con {m['n_trades']} trades")
             elif en_hito_2 and m["pf"] < 1.00:
                 marca_pf = " [RETIRO H2]"
-                alertas.append(f"`{nombre}` PF={m['pf']:.2f} < 1.00 en Hito 2")
+                alertas.append(f"<code>{nombre}</code> PF={m['pf']:.2f} &lt; 1.00 en Hito 2")
             elif m["pf"] >= 1.10:
                 marca_pf = " [APROBADO]"
 
@@ -179,37 +185,37 @@ def ejecutar_auditoria():
             activos_abiertos.setdefault(sym, []).append(f"{nombre} ({lado})")
 
         lineas_bots.append(
-            f"- *{nombre}*: `${m['balance']:.2f}` (`{m['pnl_neto']:+.2f}`) | "
-            f"Tr: `{m['n_trades']}/{UMBRAL_TRADES}` | PF: `{m['pf']:.2f}`{marca_pf} | "
-            f"Pos: `{n_pos}` | `{estado_vela}`"
+            f"- <b>{nombre}</b>: <code>${m['balance']:.2f}</code> (<code>{m['pnl_neto']:+.2f}</code>) | "
+            f"Tr: <code>{m['n_trades']}/{UMBRAL_TRADES}</code> | PF: <code>{m['pf']:.2f}</code>{marca_pf} | "
+            f"Pos: <code>{n_pos}</code> | <code>{estado_vela}</code>"
         )
         resumen_json["motores"][repo] = m
 
     for sym, lista_motores in activos_abiertos.items():
         if len(lista_motores) >= 2:
             detalle = ", ".join(lista_motores)
-            alertas.append(f"SOLAPAMIENTO en *{sym}*: {detalle}")
+            alertas.append(f"SOLAPAMIENTO en <b>{sym}</b>: {detalle}")
 
     pnl_lab = round(bal_total_act - cap_total_ini, 2)
     ret_lab = round((pnl_lab / cap_total_ini) * 100.0, 2) if cap_total_ini > 0 else 0.0
     hito_texto = "HITO 1 (Dia 45)" if not en_hito_2 else "HITO 2 (Dia 90)"
 
     encabezado = (
-        f"*REPORTE SUPERVISOR LAB V2.1*\n"
-        f"Fecha VET: `{ahora_vet.strftime('%Y-%m-%d %H:%M')}`\n"
-        f"Forward: *Dia {dias_transcurridos}/90* (Faltan `{dias_restantes}d` | {hito_texto})\n"
+        f"<b>REPORTE SUPERVISOR LAB V2.2</b>\n"
+        f"Fecha VET: <code>{ahora_vet.strftime('%Y-%m-%d %H:%M')}</code>\n"
+        f"Forward: <b>Dia {dias_transcurridos}/90</b> (Faltan <code>{dias_restantes}d</code> | {hito_texto})\n"
         f"----------------------------------------\n"
-        f"*Balance Lab:* `${bal_total_act:.2f}` / `${cap_total_ini:.2f}`\n"
-        f"*PnL Consolidado:* `${pnl_lab:+.2f}` (`{ret_lab:+.2f}%`)\n"
-        f"*Trades Totales:* `{trades_totales}` | *Posiciones Abiertas:* `{sum(len(v) for v in activos_abiertos.values())}`\n"
+        f"<b>Balance Lab:</b> <code>${bal_total_act:.2f}</code> / <code>${cap_total_ini:.2f}</code>\n"
+        f"<b>PnL Consolidado:</b> <code>${pnl_lab:+.2f}</code> (<code>{ret_lab:+.2f}%</code>)\n"
+        f"<b>Trades Totales:</b> <code>{trades_totales}</code> | <b>Posiciones Abiertas:</b> <code>{sum(len(v) for v in activos_abiertos.values())}</code>\n"
         f"----------------------------------------\n"
-        f"*DETALLE POR MOTOR:*\n" + "\n".join(lineas_bots)
+        f"<b>DETALLE POR MOTOR:</b>\n" + "\n".join(lineas_bots)
     )
 
     if alertas:
-        bloque_alertas = "\n----------------------------------------\n*ALERTAS ACTIVAS:*\n" + "\n".join([f"- {a}" for a in alertas])
+        bloque_alertas = "\n----------------------------------------\n<b>ALERTAS ACTIVAS:</b>\n" + "\n".join([f"- {a}" for a in alertas])
     else:
-        bloque_alertas = "\n----------------------------------------\n*ESTADO:* Sin alertas criticas ni solapamientos."
+        bloque_alertas = "\n----------------------------------------\n<b>ESTADO:</b> Sin alertas criticas ni solapamientos."
 
     mensaje_final = encabezado + bloque_alertas
 
