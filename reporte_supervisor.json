@@ -1,16 +1,16 @@
 {
-  "fecha_vet": "2026-12-28 03:54",
-  "dia_forward": 13,
+  "fecha_vet": "2026-12-29 03:59",
+  "dia_forward": 14,
   "motores": {
     "B08-PULLBACK-15M": {
-      "balance": 58.82,
-      "pnl_neto": -1.18,
-      "ret_pct": -1.97,
-      "n_trades": 8,
-      "win_rate": 12.5,
-      "pf": 0.36,
+      "balance": 57.81,
+      "pnl_neto": -2.19,
+      "ret_pct": -3.65,
+      "n_trades": 12,
+      "win_rate": 8.3,
+      "pf": 0.23,
       "posiciones": {},
-      "max_ms": 1798422300000
+      "max_ms": 1798512300000
     },
     "B08-WEEKEND-15M": {
       "balance": 59.33,
@@ -20,27 +20,27 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798422300000
+      "max_ms": 1798512300000
     },
     "B07-CAJA-15M": {
-      "balance": 59.58,
-      "pnl_neto": -0.42,
-      "ret_pct": -0.7,
-      "n_trades": 1,
+      "balance": 59.16,
+      "pnl_neto": -0.84,
+      "ret_pct": -1.4,
+      "n_trades": 2,
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798419600000
+      "max_ms": 1798510500000
     },
     "B01-ABSORSION-15M": {
-      "balance": 60.38,
-      "pnl_neto": 0.64,
-      "ret_pct": 1.07,
-      "n_trades": 2,
-      "win_rate": 50.0,
-      "pf": 2.46,
+      "balance": 59.83,
+      "pnl_neto": 0.09,
+      "ret_pct": 0.15,
+      "n_trades": 4,
+      "win_rate": 25.0,
+      "pf": 0.79,
       "posiciones": {},
-      "max_ms": 1798424100000
+      "max_ms": 1798514100000
     },
     "B09-LONG-4H": {
       "balance": 60.0,
@@ -50,7 +50,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798416000000
+      "max_ms": 1798488000000
     },
     "B09-DONCHIAN-4HV2": {
       "balance": 60.0,
@@ -60,7 +60,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798416000000
+      "max_ms": 1798488000000
     },
     "B10-SWEEP-4H": {
       "balance": 60.0,
@@ -69,8 +69,17 @@
       "n_trades": 0,
       "win_rate": 0.0,
       "pf": 0.0,
-      "posiciones": {},
-      "max_ms": 1798416000000
+      "posiciones": {
+        "LINKUSDT": {
+          "dir": "LONG",
+          "ep": 7.581,
+          "sl": 7.3635,
+          "tp": 8.0595,
+          "qty": 1.3,
+          "tin": "2026-12-28 16:00"
+        }
+      },
+      "max_ms": 1798488000000
     }
   }
 }
