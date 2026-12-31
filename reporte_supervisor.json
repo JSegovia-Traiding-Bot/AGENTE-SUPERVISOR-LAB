@@ -1,25 +1,16 @@
 {
-  "fecha_vet": "2026-12-30 03:45",
-  "dia_forward": 15,
+  "fecha_vet": "2026-12-31 03:49",
+  "dia_forward": 16,
   "motores": {
     "B08-PULLBACK-15M": {
-      "balance": 57.56,
-      "pnl_neto": -2.44,
-      "ret_pct": -4.07,
-      "n_trades": 13,
-      "win_rate": 7.7,
-      "pf": 0.21,
-      "posiciones": {
-        "ADAUSDT": {
-          "dir": "SHORT",
-          "ep": 0.1218,
-          "sl": 0.1241,
-          "tp": 0.1153,
-          "qty": 98.0,
-          "tin": "2026-12-29 12:00"
-        }
-      },
-      "max_ms": 1798587900000
+      "balance": 57.32,
+      "pnl_neto": -2.68,
+      "ret_pct": -4.47,
+      "n_trades": 14,
+      "win_rate": 7.1,
+      "pf": 0.2,
+      "posiciones": {},
+      "max_ms": 1798681500000
     },
     "B08-WEEKEND-15M": {
       "balance": 59.33,
@@ -29,7 +20,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798609500000
+      "max_ms": 1798677900000
     },
     "B07-CAJA-15M": {
       "balance": 60.09,
@@ -39,36 +30,17 @@
       "win_rate": 33.3,
       "pf": 1.11,
       "posiciones": {},
-      "max_ms": 1798601400000
+      "max_ms": 1798697700000
     },
     "B01-ABSORSION-15M": {
-      "balance": 59.58,
-      "pnl_neto": -0.16,
-      "ret_pct": -0.27,
-      "n_trades": 5,
-      "win_rate": 20.0,
-      "pf": 0.6,
-      "posiciones": {
-        "OPUSDT": {
-          "dir": "SHORT",
-          "ep": 0.06166,
-          "sl": 0.0627,
-          "tp": 0.0587,
-          "qty": 227.0,
-          "tin": "2026-12-29 11:00",
-          "barras": 38
-        },
-        "APTUSDT": {
-          "dir": "SHORT",
-          "ep": 0.3266,
-          "sl": 0.3312,
-          "tp": 0.3137,
-          "qty": 51.8,
-          "tin": "2026-12-29 11:00",
-          "barras": 38
-        }
-      },
-      "max_ms": 1798590600000
+      "balance": 58.56,
+      "pnl_neto": -1.18,
+      "ret_pct": -1.98,
+      "n_trades": 9,
+      "win_rate": 11.1,
+      "pf": 0.31,
+      "posiciones": {},
+      "max_ms": 1798680600000
     },
     "B09-LONG-4H": {
       "balance": 60.0,
@@ -78,7 +50,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798588800000
+      "max_ms": 1798675200000
     },
     "B09-DONCHIAN-4HV2": {
       "balance": 60.0,
@@ -88,7 +60,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798588800000
+      "max_ms": 1798675200000
     },
     "B10-SWEEP-4H": {
       "balance": 59.71,
@@ -98,7 +70,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798574400000
+      "max_ms": 1798660800000
     }
   }
 }
