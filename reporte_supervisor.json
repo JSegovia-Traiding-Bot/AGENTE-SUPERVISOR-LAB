@@ -1,16 +1,16 @@
 {
-  "fecha_vet": "2027-01-01 03:59",
-  "dia_forward": 17,
+  "fecha_vet": "2027-01-02 03:38",
+  "dia_forward": 18,
   "motores": {
     "B08-PULLBACK-15M": {
-      "balance": 57.32,
-      "pnl_neto": -2.68,
-      "ret_pct": -4.47,
-      "n_trades": 14,
-      "win_rate": 7.1,
-      "pf": 0.2,
+      "balance": 57.07,
+      "pnl_neto": -2.93,
+      "ret_pct": -4.88,
+      "n_trades": 15,
+      "win_rate": 6.7,
+      "pf": 0.18,
       "posiciones": {},
-      "max_ms": 1798771500000
+      "max_ms": 1798850700000
     },
     "B08-WEEKEND-15M": {
       "balance": 59.33,
@@ -20,7 +20,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798767900000
+      "max_ms": 1798865100000
     },
     "B07-CAJA-15M": {
       "balance": 60.09,
@@ -30,17 +30,17 @@
       "win_rate": 33.3,
       "pf": 1.11,
       "posiciones": {},
-      "max_ms": 1798767900000
+      "max_ms": 1798867800000
     },
     "B01-ABSORSION-15M": {
-      "balance": 59.19,
-      "pnl_neto": -0.55,
-      "ret_pct": -0.92,
-      "n_trades": 10,
-      "win_rate": 20.0,
-      "pf": 0.61,
+      "balance": 58.93,
+      "pnl_neto": -0.81,
+      "ret_pct": -1.36,
+      "n_trades": 11,
+      "win_rate": 18.2,
+      "pf": 0.54,
       "posiciones": {},
-      "max_ms": 1798773300000
+      "max_ms": 1798849800000
     },
     "B09-LONG-4H": {
       "balance": 60.0,
@@ -50,7 +50,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798747200000
+      "max_ms": 1798848000000
     },
     "B09-DONCHIAN-4HV2": {
       "balance": 60.0,
@@ -59,8 +59,17 @@
       "n_trades": 0,
       "win_rate": 0.0,
       "pf": 0.0,
-      "posiciones": {},
-      "max_ms": 1798747200000
+      "posiciones": {
+        "XRPUSDT": {
+          "dir": "SHORT",
+          "ep": 0.7294,
+          "sl": 0.7611,
+          "ext_p": 0.7163,
+          "qty": 9.4,
+          "tin": "2027-01-01 16:00"
+        }
+      },
+      "max_ms": 1798848000000
     },
     "B10-SWEEP-4H": {
       "balance": 59.71,
@@ -70,7 +79,7 @@
       "win_rate": 0.0,
       "pf": 0.0,
       "posiciones": {},
-      "max_ms": 1798747200000
+      "max_ms": 1798848000000
     }
   }
 }
